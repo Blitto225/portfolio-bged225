@@ -421,26 +421,24 @@ body::before {
 /* ==========================================================================
    DESIGNS
    ========================================================================== */
-.design-item { transition: border-color 0.4s, box-shadow 0.4s, translate 0.45s var(--ease-out); }
-.design-item:hover { translate: 0 -8px; border-color: var(--lime-line); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5), 0 0 30px rgba(201, 242, 75, 0.12); }
-.design-open { position: relative; }
-.design-open::after {
-  content: attr(data-label);
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translate(-50%, 14px);
-  padding: 8px 16px;
-  border-radius: 9999px;
-  background: var(--lime);
-  color: #0d0f11;
-  font: 700 12px 'Space Grotesk', sans-serif;
-  opacity: 0;
-  transition: opacity 0.3s, transform 0.4s var(--ease-out);
-  pointer-events: none;
-  z-index: 4;
+.design-item { transition: box-shadow 0.4s, translate 0.45s var(--ease-out); }
+.design-item:hover {
+  translate: 0 -6px;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.4);
 }
-.design-open:hover::after, .design-open:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.design-open { position: relative; }
+.design-open::after { display: none; }
+.design-open img { filter: none; transform: none; }
+.design-item:hover .design-open img,
+.design-open:focus-visible img { filter: none; transform: none; }
+.design-open-label {
+  background: rgba(12, 14, 14, 0.78);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+.design-open-label span { color: #fff; }
+.design-item:hover .design-caption-arrow { color: rgba(255, 255, 255, 0.8) !important; }
 .design-open:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
 .lightbox-figure img { animation: lightbox-pop 0.45s var(--ease-out); }
 @keyframes lightbox-pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
@@ -517,6 +515,29 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-
   .hero-experience-number { justify-content: center; }
   .code-window { margin-left: auto; margin-right: auto; }
   .hero-stack { margin-top: 28px; }
+}
+
+/* Une lumière d'ambiance discrète relie visuellement les sections du site. */
+.section:not(.cta-section) {
+  position: relative;
+}
+
+.section:not(.cta-section)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(201, 242, 75, 0.045), transparent 78%);
+}
+
+.section:not(.cta-section) > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.design-section {
+  overflow: visible;
 }
 @media (max-width: 768px) {
   .pill-icons { display: none; }

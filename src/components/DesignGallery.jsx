@@ -35,7 +35,7 @@ export default function DesignGallery() {
           <motion.h2
             className="team-title"
             initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
             viewport={{ once: true }}
           >
             Mes <span className="team-lime-badge">designs</span>
@@ -48,26 +48,28 @@ export default function DesignGallery() {
         <div className="design-grid">
           {designs.map((d, i) => (
             <motion.figure
-              className="design-item"
-              data-spotlight
+              className={`design-item design-item-${i % 4}`}
               key={d.slug}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 42, rotate: i % 2 ? 1.5 : -1.5, scale: 0.97 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.55, delay: (i % 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.7, delay: (i % 4) * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
               <button
                 type="button"
                 className="design-open"
-                data-label="Agrandir"
                 onClick={() => setCurrent(i)}
                 aria-label={`Agrandir : ${d.title}`}
               >
                 <img src={d.image} alt={d.alt} loading="lazy" />
+                <span className="design-open-label" aria-hidden="true">Voir le visuel <span>↗</span></span>
               </button>
               <figcaption>
-                <strong>{d.title}</strong>
-                <span>{d.kind}</span>
+                <span className="design-caption-copy">
+                  <strong>{d.title}</strong>
+                  <span>{d.kind}</span>
+                </span>
+                <span className="design-caption-arrow" aria-hidden="true">↗</span>
               </figcaption>
             </motion.figure>
           ))}

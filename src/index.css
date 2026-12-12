@@ -1832,6 +1832,130 @@ div.why-step-btn {
   background: #23272d;
 }
 
+/* --- Présentations immersives des projets --- */
+.projects-list {
+  gap: 38px;
+  perspective: 1200px;
+}
+
+.project-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 330px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.24);
+}
+
+.project-browser {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.project-browser img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.project-card:hover .project-browser img {
+  transform: scale(1.035);
+}
+
+.project-style-0 {
+  grid-template-columns: 1.55fr 0.85fr;
+  background: radial-gradient(circle at 92% 12%, rgba(197, 255, 46, 0.22), transparent 22%), linear-gradient(135deg, #fff 0%, #f5f7f2 100%);
+}
+
+.project-style-0 .project-browser {
+  border: 7px solid #111316;
+  border-radius: 18px;
+  transform: rotate(-1deg);
+  box-shadow: 13px 16px 0 rgba(197, 255, 46, 0.68);
+}
+
+.project-style-0:hover .project-browser {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.project-style-1 {
+  grid-template-columns: 0.88fr 1.42fr;
+  background: #171a1d;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-style-1 .project-browser {
+  order: 2;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 18px 18px 50px rgba(0, 0, 0, 0.35);
+  transform: perspective(900px) rotateY(-3deg);
+}
+
+.project-style-1:hover .project-browser {
+  transform: perspective(900px) rotateY(0deg) translateY(-4px);
+}
+
+.project-style-1 .project-info {
+  position: relative;
+  z-index: 2;
+  padding: 22px 10px 22px 16px;
+}
+
+.project-style-1 .project-name,
+.project-style-1 .project-short {
+  color: #fff;
+}
+
+.project-style-1 .project-kind,
+.project-style-1 .project-detail {
+  color: #aeb4b0;
+}
+
+.project-style-1 .project-tech {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.project-style-1 .project-tech li {
+  color: #dfe4e0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-style-2 {
+  grid-template-columns: 1.12fr 1fr;
+  background: linear-gradient(120deg, #eef1e8 0 58%, #dfe7cf 58% 100%);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+.project-style-2 .project-browser {
+  width: 92%;
+  margin: 8px auto;
+  border: 10px solid #fff;
+  border-radius: 24px;
+  box-shadow: 0 24px 55px rgba(43, 53, 36, 0.22);
+  transform: translateY(12px) rotate(1.5deg);
+}
+
+.project-style-2:hover .project-browser {
+  transform: translateY(4px) rotate(0deg);
+}
+
+.project-style-2 .project-info {
+  margin: 22px 18px 22px 8px;
+  padding: 28px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 35px rgba(43, 53, 36, 0.1);
+}
+
 /* ----- Designs graphiques : formats d'origine, aucun recadrage ----- */
 .design-header {
   align-items: flex-end;
@@ -1897,6 +2021,155 @@ div.why-step-btn {
 .design-item figcaption span {
   font-size: 12px;
   color: var(--muted);
+}
+
+/* --- Galerie créative immersive --- */
+.design-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 30%, rgba(197, 255, 46, 0.07), transparent 34%),
+    radial-gradient(ellipse at 92% 78%, rgba(197, 255, 46, 0.05), transparent 30%);
+}
+
+.design-header {
+  position: relative;
+  margin-bottom: 42px;
+}
+
+.design-header::after {
+  content: 'ART DIRECTION · VISUELS';
+  position: absolute;
+  left: 0;
+  bottom: -19px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.design-intro {
+  max-width: 390px;
+  padding: 14px 18px;
+  border-left: 2px solid var(--lime);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent);
+  text-align: left;
+}
+
+.design-grid {
+  column-count: 4;
+  column-gap: 22px;
+  perspective: 1000px;
+}
+
+.design-item {
+  position: relative;
+  margin-bottom: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: #171a1d;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.3s ease;
+}
+
+.design-item:hover {
+  z-index: 2;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34);
+}
+
+.design-item-1 {
+  background: #1d211c;
+}
+
+.design-item-2 {
+  background: #211d1a;
+}
+
+.design-item-3 {
+  background: #1b1d22;
+}
+
+.design-open {
+  position: relative;
+  isolation: isolate;
+  border-radius: 19px 19px 0 0;
+}
+
+.design-open img {
+  display: block;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.design-open-label {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(12, 14, 14, 0.62);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.design-open-label span { font-size: 14px; }
+
+.design-item figcaption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 15px 16px;
+}
+
+.design-caption-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.design-item figcaption .design-caption-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.design-caption-arrow {
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-size: 16px !important;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.design-item:hover .design-caption-arrow {
+  color: var(--lime) !important;
+  transform: translate(2px, -2px);
+}
+
+@media (hover: none) {
+  .design-open-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .design-item,
+  .design-open img,
+  .design-open::after,
+  .design-open-label,
+  .design-caption-arrow {
+    transition-duration: 0.01ms;
+  }
 }
 
 .lightbox {
@@ -2239,6 +2512,27 @@ div.why-step-btn {
   .design-grid {
     column-count: 2;
   }
+}
+
+@media (max-width: 1024px) {
+  .project-style-0,
+  .project-style-1,
+  .project-style-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .project-style-1 .project-browser {
+    order: 0;
+  }
+
+  .project-style-2 .project-browser {
+    width: calc(100% - 20px);
+  }
+
+  .project-style-2 .project-info {
+    margin: 8px;
+  }
+
 }
 
 @media (max-width: 768px) {

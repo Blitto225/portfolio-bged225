@@ -1,6 +1,7 @@
 import bgedImg from '../assets/images/projets-site/bged-immobilier.webp'
 import canaanImg from '../assets/images/projets-site/canaan-shop.webp'
 import convoisImg from '../assets/images/projets-site/convois-cmci.webp'
+import charmigoImg from '../assets/images/projets-site/charmigo.png'
 
 import affichePrestation from '../assets/images/design_graphic/affiche_prestation.jpeg'
 import papos from '../assets/images/design_graphic/design_bdge-lpa-recto.jpeg'
@@ -33,6 +34,19 @@ export const skills = [
 ]
 
 export const projects = [
+  {
+    slug: 'charmigo',
+    name: 'Charmigo',
+    kind: 'Link bio · Musique Maïmouna',
+    short: 'Une link bio moderne conçue pour présenter Charmigo et faciliter l’accès à sa musique.',
+    detail:
+      'Site bio officiel de l’artiste chanteur ivoirien Charmigo, avec accès direct à ses sons sur Spotify, Deezer, Apple Music, Amazon Music, TIDAL et YouTube.',
+    tech: ['React.js'],
+    image: charmigoImg,
+    imageAlt: 'Page officielle de Charmigo, artiste chanteur de musique Maïmouna',
+    demo: 'https://charmigo-officiel.vercel.app',
+    repo: 'https://github.com/davidblitto225-coder/charmigo',
+  },
   {
     slug: 'canaan',
     name: 'Canaan Shop',

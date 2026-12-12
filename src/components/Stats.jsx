@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { motion, useInView, animate } from 'framer-motion'
 
 const STATS = [
-  { to: 3, suffix: '', label: 'projets présentés' },
+  { to: 4, suffix: '', label: 'projets présentés' },
   { to: 4, suffix: '', label: 'technologies frontend' },
   { to: 2, suffix: '', label: 'outils backend & données' },
   { to: 4, suffix: '', label: 'designs graphiques présentés' },
