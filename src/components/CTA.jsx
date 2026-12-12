@@ -11,8 +11,8 @@ export default function CTA() {
         <div className="cta-grid-layout">
           <motion.div
             className="cta-text-content"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={SPRING}
           >
