@@ -1612,6 +1612,10 @@ div.why-step-btn {
   padding: 60px 0 70px;
 }
 
+.projects-section {
+  overflow-x: clip;
+}
+
 .team-header-row {
   display: flex;
   align-items: center;

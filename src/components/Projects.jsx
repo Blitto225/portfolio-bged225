@@ -31,7 +31,7 @@ export default function Projects() {
               className={`project-card project-style-${i % 3} ${i % 2 ? 'is-reversed' : ''}`}
               data-spotlight
               key={p.slug}
-              initial={{ opacity: 0, y: 35, scale: 0.96 }}
+              initial={{ opacity: 0, x: i % 2 ? 70 : -70, y: 35, scale: 0.96 }}
               whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.75, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
