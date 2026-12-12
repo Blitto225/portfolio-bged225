@@ -5,11 +5,6 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Host "Preparing GitHub Pages assets..." -ForegroundColor Cyan
 New-Item -Path docs/.nojekyll -ItemType File -Force | Out-Null
 Copy-Item -Path docs/index.html -Destination docs/404.html -Force
-Copy-Item -Path docs/index.html -Destination index.html -Force
-Copy-Item -Path docs/404.html -Destination 404.html -Force
-Copy-Item -Path docs/.nojekyll -Destination .nojekyll -Force
-New-Item -Path assets -ItemType Directory -Force | Out-Null
-Copy-Item -Path docs/assets/* -Destination assets -Recurse -Force
 
 Write-Host "Checking deployment branch..." -ForegroundColor Cyan
 $branch = git branch --show-current
@@ -28,13 +23,13 @@ if ($workflowFiles.Count -gt 0) {
 }
 
 Write-Host "Committing the built site for GitHub Pages..." -ForegroundColor Cyan
-git add docs assets index.html 404.html .nojekyll README.md deploy.ps1 vite.config.js src/index.html src/components/Hero.jsx src/components/Navbar.jsx src/data/portfolio.js
+git add -A -- docs assets index.html 404.html .nojekyll README.md deploy.ps1 vite.config.js src
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-git diff --cached --quiet -- docs assets index.html 404.html .nojekyll README.md deploy.ps1 vite.config.js src/index.html src/components/Hero.jsx src/components/Navbar.jsx src/data/portfolio.js
+git diff --cached --quiet -- docs assets index.html 404.html .nojekyll README.md deploy.ps1 vite.config.js src
 $diffExitCode = $LASTEXITCODE
 if ($diffExitCode -eq 1) {
-    git commit --only -m "Deploy Portfolio to GitHub Pages" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" -- docs assets index.html 404.html .nojekyll README.md deploy.ps1 vite.config.js src/index.html src/components/Hero.jsx src/components/Navbar.jsx src/data/portfolio.js
+    git commit --only -m "Deploy Portfolio to GitHub Pages" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" -- docs assets index.html 404.html .nojekyll README.md deploy.ps1 vite.config.js src
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 } elseif ($diffExitCode -ne 0) {
     exit $diffExitCode

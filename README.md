@@ -16,13 +16,13 @@ Le site de ce dépôt est publié à l'adresse :
 
 **https://blitto225.github.io/portfolio-bged225/**
 
-GitHub Pages publie la racine de la branche `main`. La compilation est aussi conservée dans `/docs`. Pour reconstruire et publier depuis Windows :
+GitHub Pages doit publier le dossier `/docs` de la branche `main`. La compilation est conservée dans `/docs`. Pour reconstruire et publier depuis Windows :
 
 ```powershell
 npm run deploy
 ```
 
-Cette commande construit le site dans `docs/`, copie les fichiers compilés à la racine, puis pousse les changements sur `main`. GitHub Pages relance ensuite automatiquement la publication. Le nom du dépôt doit rester `portfolio-bged225` pour conserver cette adresse.
+Cette commande construit le site dans `docs/`, conserve un fichier `404.html` dédié aux routes inconnues, puis pousse les changements sur `main`. GitHub Pages doit être configuré pour publier le dossier `/docs`. Le nom du dépôt doit rester `portfolio-bged225` pour conserver cette adresse.
 
 ## Où modifier le contenu
 
