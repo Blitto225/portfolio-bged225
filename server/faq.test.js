@@ -8,6 +8,17 @@ test('répond aux questions fréquentes en français sans API IA', () => {
   assert.match(getFaqAnswer('Quels sont tes tarifs ?'), /Aucun tarif n’est publié/)
 })
 
+test('explique la marque BGED et ses services numériques', () => {
+  const meaning = getFaqAnswer('Que signifie BGED ?')
+  const services = getFaqAnswer('Quels services propose BGED ?')
+  const immobilier = getFaqAnswer('Qu’est-ce que BGED Immobilier ?')
+
+  assert.match(meaning, /abréviation du nom de Blitto Enock/)
+  assert.match(services, /sites web et d’applications/)
+  assert.match(services, /design graphique et motion design/)
+  assert.match(immobilier, /recherche de logements/)
+})
+
 test('renvoie null pour les questions qui ne sont pas une FAQ connue', () => {
   assert.equal(getFaqAnswer('Peux-tu expliquer comment tu as conçu le site ?'), null)
 })

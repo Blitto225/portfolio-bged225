@@ -24,12 +24,20 @@ const FAQ = [
     answer: 'Aucun tarif n’est publié sur le portfolio. Contacte Blitto sur WhatsApp pour discuter de ton besoin.',
   },
   {
-    pattern: /\b(design\w*|graphi\w*|affiche\w*|pixellab)\b/,
-    answer: 'Le portfolio présente des créations graphiques réalisées avec PixelLab. Tu peux les voir dans la section « Designs ».',
-  },
-  {
     pattern: /\b(rendez.?vous|rdv|reservation)\b/,
     answer: 'La prise de rendez-vous en ligne n’est pas configurée. Tu peux contacter Blitto directement sur WhatsApp au +225 07 01 41 21 73.',
+  },
+  {
+    pattern: /\bbged immobilier\b/,
+    answer: 'BGED Immobilier est un projet du portfolio consacré à la recherche de logements.',
+  },
+  {
+    pattern: /\bbged\b/,
+    answer: 'BGED est une abréviation du nom de Blitto Enock et le nom de son activité de services numériques : création de sites web et d’applications, design graphique et motion design.',
+  },
+  {
+    pattern: /\b(design\w*|graphi\w*|affiche\w*|pixellab)\b/,
+    answer: 'Le portfolio présente des créations graphiques réalisées avec PixelLab. Tu peux les voir dans la section « Designs ».',
   },
 ]
 

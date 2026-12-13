@@ -15,6 +15,21 @@ test('répond aux FAQ sans appeler le fournisseur IA', async () => {
   assert.match(result.body.reply, /Charmigo.*Canaan Shop/)
 })
 
+test('explique BGED et ses services sans appeler le fournisseur IA', async () => {
+  const result = await processChat(
+    { messages: [{ role: 'user', content: 'Que signifie BGED ?' }] },
+    () => {
+      throw new Error('Une question sur BGED ne doit pas appeler le fournisseur IA.')
+    },
+  )
+
+  assert.equal(result.status, 200)
+  assert.equal(result.body.source, 'faq')
+  assert.match(result.body.reply, /abréviation du nom de Blitto Enock/)
+  assert.match(result.body.reply, /sites web et d’applications/)
+  assert.match(result.body.reply, /design graphique et motion design/)
+})
+
 test('refuse une question libre sans configuration IA, sans requête externe', async () => {
   const previousAccountId = process.env.CLOUDFLARE_ACCOUNT_ID
   const previousApiToken = process.env.CLOUDFLARE_API_TOKEN
