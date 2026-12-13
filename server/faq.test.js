@@ -13,7 +13,7 @@ test('explique la marque BGED et ses services numériques', () => {
   const services = getFaqAnswer('Quels services propose BGED ?')
   const immobilier = getFaqAnswer('Qu’est-ce que BGED Immobilier ?')
 
-  assert.match(meaning, /abréviation du nom de Blitto Enock/)
+  assert.match(meaning, /BGED signifie Blitto Gauze Enock David/)
   assert.match(services, /sites web et d’applications/)
   assert.match(services, /design graphique et motion design/)
   assert.match(immobilier, /recherche de logements/)

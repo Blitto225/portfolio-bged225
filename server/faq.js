@@ -33,7 +33,7 @@ const FAQ = [
   },
   {
     pattern: /\bbged\b/,
-    answer: 'BGED est une abréviation du nom de Blitto Enock et le nom de son activité de services numériques : création de sites web et d’applications, design graphique et motion design.',
+    answer: 'BGED signifie Blitto Gauze Enock David. C’est aussi le nom de son activité de services numériques : création de sites web et d’applications, design graphique et motion design.',
   },
   {
     pattern: /\b(design\w*|graphi\w*|affiche\w*|pixellab)\b/,

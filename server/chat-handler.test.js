@@ -25,7 +25,7 @@ test('explique BGED et ses services sans appeler le fournisseur IA', async () =>
 
   assert.equal(result.status, 200)
   assert.equal(result.body.source, 'faq')
-  assert.match(result.body.reply, /abréviation du nom de Blitto Enock/)
+  assert.match(result.body.reply, /BGED signifie Blitto Gauze Enock David/)
   assert.match(result.body.reply, /sites web et d’applications/)
   assert.match(result.body.reply, /design graphique et motion design/)
 })
