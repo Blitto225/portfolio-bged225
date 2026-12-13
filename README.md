@@ -20,7 +20,7 @@ Cloudflare Workers Free inclut **10 000 Neurons gratuits par jour**. Une fois ce
 
 1. Crée un compte Cloudflare gratuit et ouvre **Workers AI → Use REST API**. Crée le jeton proposé et copie aussi l'Account ID. Si tu crées le jeton manuellement, la documentation demande les permissions **Workers AI - Read** et **Workers AI - Edit**.
 2. Copie `.env.example` vers `.env`, puis renseigne `CLOUDFLARE_ACCOUNT_ID` et `CLOUDFLARE_API_TOKEN`. Ne partage jamais le jeton et ne le mets pas dans React.
-3. Dans `.env`, mets `VITE_ENABLE_CHAT=true`.
+3. Dans `.env`, mets `VITE_ENABLE_CHAT=true`. Laisse `CORS_ORIGIN` et `VITE_CHAT_API_URL` vides : le proxy Vite redirige `/api` vers le serveur Node local.
 4. Dans un terminal, lance `npm run server:watch`; dans un second, lance `npm run dev`.
 
 Les réponses aux FAQ (projets, compétences, contact, tarifs) fonctionnent sans identifiants Cloudflare. Les questions libres sont limitées en longueur et en nombre de réponses. Les messages ne sont pas enregistrés par le portfolio.

@@ -2482,9 +2482,12 @@ div.why-step-btn {
     gap: 22px;
   }
   .hero-columns-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     text-align: center;
     gap: 32px;
+  }
+  .hero-col {
+    min-width: 0;
   }
   .hero-col-left {
     max-width: 100%;
@@ -2582,7 +2585,14 @@ div.why-step-btn {
     transform-origin: top left;
   }
   .hero-portrait-stage {
-    width: 270px;
+    width: min(270px, 100%);
+  }
+  .hero-doodle-container {
+    top: -10px;
+    left: 50%;
+    width: min(330px, calc(100vw - 24px));
+    height: min(330px, calc(100vw - 24px));
+    transform: translateX(-50%);
   }
   .hero-img-mask {
     width: 250px;
