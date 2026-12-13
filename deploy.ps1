@@ -1,4 +1,5 @@
 Write-Host "Building project to docs/..." -ForegroundColor Cyan
+$env:VITE_ENABLE_CHAT = "false"
 npm run build
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
