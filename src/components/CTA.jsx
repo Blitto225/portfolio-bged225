@@ -11,6 +11,7 @@ export default function CTA() {
         <div className="cta-grid-layout">
           <motion.div
             className="cta-text-content"
+            data-spotlight
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}

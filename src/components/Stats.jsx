@@ -33,6 +33,7 @@ export default function Stats() {
       <div className="container">
         <motion.div
           className="stats-card-container"
+          data-spotlight
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}

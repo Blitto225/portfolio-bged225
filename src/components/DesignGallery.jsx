@@ -49,6 +49,7 @@ export default function DesignGallery() {
           {designs.map((d, i) => (
             <motion.figure
               className={`design-item design-item-${i % 4}`}
+              data-spotlight
               key={d.slug}
               initial={{ opacity: 0, y: 42, rotate: i % 2 ? 1.5 : -1.5, scale: 0.97 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -62,7 +63,6 @@ export default function DesignGallery() {
                 aria-label={`Agrandir : ${d.title}`}
               >
                 <img src={d.image} alt={d.alt} loading="lazy" />
-                <span className="design-open-label" aria-hidden="true">Voir le visuel <span>↗</span></span>
               </button>
               <figcaption>
                 <span className="design-caption-copy">

@@ -11,6 +11,7 @@ import { useEffect, useRef } from 'react'
  */
 export default function FxLayer() {
   const barRef = useRef(null)
+  const cursorRef = useRef(null)
 
   useEffect(() => {
     const bar = barRef.current
@@ -33,6 +34,11 @@ export default function FxLayer() {
 
     if (!reduce && canHover) {
       const onMove = (e) => {
+        document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`)
+        document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`)
+        if (cursorRef.current) {
+          cursorRef.current.style.transform = `translate3d(${e.clientX - 18}px, ${e.clientY - 18}px, 0)`
+        }
         const spot = e.target.closest?.('[data-spotlight]')
         if (spot) {
           const r = spot.getBoundingClientRect()
@@ -81,8 +87,11 @@ export default function FxLayer() {
   }, [])
 
   return (
-    <div className="scroll-progress" aria-hidden="true">
-      <span ref={barRef} />
-    </div>
+    <>
+      <div className="scroll-progress" aria-hidden="true">
+        <span ref={barRef} />
+      </div>
+      <div className="fx-cursor" ref={cursorRef} aria-hidden="true" />
+    </>
   )
 }
