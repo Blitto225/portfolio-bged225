@@ -9,7 +9,7 @@ import WhyChooseMe from './components/WhyChooseMe'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
 import FxLayer from './components/FxLayer'
-import ChatWidget from './components/ChatWidget'
+import FloatingControls from './components/FloatingControls'
 
 const technologies = [
   { name: 'HTML5', icon: 'html5' },
@@ -40,7 +40,7 @@ export default function App() {
         <CTA />
       </main>
       <Footer />
-      {import.meta.env.VITE_ENABLE_CHAT === 'true' && <ChatWidget />}
+      <FloatingControls />
     </>
   )
 }

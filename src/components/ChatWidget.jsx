@@ -31,7 +31,7 @@ function SendIcon() {
   )
 }
 
-export default function ChatWidget() {
+export default function ChatWidget({ hasBackToTop = false }) {
   const [isOpen, setIsOpen] = useState(false)
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -108,7 +108,7 @@ export default function ChatWidget() {
   const showSuggestions = messages.length === 1
 
   return (
-    <div className="chat-widget">
+    <div className={`chat-widget${hasBackToTop ? ' has-back-to-top' : ''}`}>
       {isOpen && (
         <section className="chat-panel" role="dialog" aria-labelledby="chat-widget-title">
           <header className="chat-panel-header">

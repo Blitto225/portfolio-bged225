@@ -4,6 +4,11 @@
   bottom: 24px;
   z-index: 1200;
   font-family: 'Inter', sans-serif;
+  transition: bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chat-widget.has-back-to-top {
+  bottom: 84px;
 }
 
 .chat-toggle {
@@ -315,6 +320,10 @@
     bottom: 14px;
   }
 
+  .chat-widget.has-back-to-top {
+    bottom: 72px;
+  }
+
   .chat-panel {
     right: -2px;
     bottom: 64px;
@@ -340,7 +349,8 @@
   .chat-close,
   .chat-suggestions button,
   .chat-form,
-  .chat-form button {
+  .chat-form button,
+  .chat-widget {
     transition-duration: 0.01ms;
   }
 }
