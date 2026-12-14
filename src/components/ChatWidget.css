@@ -470,6 +470,28 @@
   }
 }
 
+@media (max-width: 520px) {
+  .chat-widget.keyboard-open {
+    bottom: var(--chat-keyboard-inset, 0px);
+    transition: none;
+  }
+
+  .chat-widget.keyboard-open .chat-toggle {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .chat-widget.keyboard-open .chat-panel,
+  .chat-widget.has-back-to-top.keyboard-open .chat-panel {
+    position: fixed;
+    right: 12px;
+    bottom: var(--chat-keyboard-inset, 0px);
+    width: calc(100vw - 24px);
+    height: min(590px, calc(var(--chat-visual-height, 100dvh) - 24px));
+    min-height: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chat-panel,
   .chat-loading > span:not(.chat-loading-label),

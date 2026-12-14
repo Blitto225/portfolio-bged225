@@ -33,19 +33,56 @@ export default function ChatWidget({ hasBackToTop = false }) {
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [messages, setMessages] = useState([WELCOME_MESSAGE])
+  const [isKeyboardOpen, setIsKeyboardOpen] = useState(false)
+  const widgetRef = useRef(null)
   const inputRef = useRef(null)
+  const inputViewportHeightRef = useRef(0)
   const messageListRef = useRef(null)
 
   useEffect(() => {
-    if (!isOpen) return undefined
+    if (!isOpen) {
+      setIsKeyboardOpen(false)
+      widgetRef.current?.style.removeProperty('--chat-keyboard-inset')
+      widgetRef.current?.style.removeProperty('--chat-visual-height')
+      return undefined
+    }
 
     inputRef.current?.focus()
+    const visualViewport = window.visualViewport
+    const updateKeyboardLayout = () => {
+      if (!visualViewport) return
+
+      const inputFocused = document.activeElement === inputRef.current
+      const keyboardOpen = inputFocused
+        && inputViewportHeightRef.current - visualViewport.height > 120
+      const keyboardInset = Math.max(
+        0,
+        window.innerHeight - visualViewport.offsetTop - visualViewport.height,
+      )
+
+      widgetRef.current?.style.setProperty('--chat-keyboard-inset', `${keyboardInset}px`)
+      widgetRef.current?.style.setProperty('--chat-visual-height', `${visualViewport.height}px`)
+      setIsKeyboardOpen(keyboardOpen)
+    }
+
+    if (visualViewport) {
+      updateKeyboardLayout()
+      visualViewport.addEventListener('resize', updateKeyboardLayout)
+      visualViewport.addEventListener('scroll', updateKeyboardLayout)
+      window.addEventListener('resize', updateKeyboardLayout)
+    }
+
     const onKeyDown = (event) => {
       if (event.key === 'Escape') setIsOpen(false)
     }
 
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      visualViewport?.removeEventListener('resize', updateKeyboardLayout)
+      visualViewport?.removeEventListener('scroll', updateKeyboardLayout)
+      if (visualViewport) window.removeEventListener('resize', updateKeyboardLayout)
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [isOpen])
 
   useEffect(() => {
@@ -102,10 +139,17 @@ export default function ChatWidget({ hasBackToTop = false }) {
     sendMessage(input)
   }
 
+  function handleInputFocus() {
+    inputViewportHeightRef.current = window.visualViewport?.height || window.innerHeight
+  }
+
   const showSuggestions = messages.length === 1
 
   return (
-    <div className={`chat-widget${hasBackToTop ? ' has-back-to-top' : ''}`}>
+    <div
+      ref={widgetRef}
+      className={`chat-widget${hasBackToTop ? ' has-back-to-top' : ''}${isKeyboardOpen ? ' keyboard-open' : ''}`}
+    >
       {isOpen && (
         <section className="chat-panel" role="dialog" aria-labelledby="chat-widget-title">
           <header className="chat-panel-header">
@@ -174,6 +218,7 @@ export default function ChatWidget({ hasBackToTop = false }) {
                 ref={inputRef}
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
+                onFocus={handleInputFocus}
                 placeholder="Écris ta question…"
                 aria-label="Écris ta question"
                 maxLength={600}

@@ -2590,8 +2590,8 @@ div.why-step-btn {
   .hero-doodle-container {
     top: -10px;
     left: 50%;
-    width: min(330px, calc(100vw - 24px));
-    height: min(330px, calc(100vw - 24px));
+    width: min(330px, calc(100vw - 56px));
+    height: min(330px, calc(100vw - 56px));
     transform: translateX(-50%);
   }
   .hero-img-mask {
