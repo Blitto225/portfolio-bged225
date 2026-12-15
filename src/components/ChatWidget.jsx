@@ -28,22 +28,92 @@ function SendIcon() {
   )
 }
 
+function CloseIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 export default function ChatWidget({ hasBackToTop = false }) {
   const [isOpen, setIsOpen] = useState(false)
+  const [isMobileScreen, setIsMobileScreen] = useState(
+    () => window.matchMedia('(max-width: 520px)').matches,
+  )
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [messages, setMessages] = useState([WELCOME_MESSAGE])
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false)
   const widgetRef = useRef(null)
+  const toggleRef = useRef(null)
   const inputRef = useRef(null)
   const inputViewportHeightRef = useRef(0)
   const messageListRef = useRef(null)
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia('(max-width: 520px)')
+    const updateMobileScreen = () => setIsMobileScreen(mobileQuery.matches)
+
+    mobileQuery.addEventListener('change', updateMobileScreen)
+    return () => mobileQuery.removeEventListener('change', updateMobileScreen)
+  }, [])
+
+  useEffect(() => {
+    if (!isOpen || !isMobileScreen) return undefined
+
+    const scrollY = window.scrollY
+    const html = document.documentElement
+    const body = document.body
+    const root = widgetRef.current?.parentElement
+    const backgroundElements = root
+      ? Array.from(root.children)
+        .filter((element) => element !== widgetRef.current)
+        .map((element) => ({ element, wasInert: element.inert }))
+      : []
+    const previousStyles = {
+      htmlOverflow: html.style.overflow,
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyLeft: body.style.left,
+      bodyRight: body.style.right,
+      bodyWidth: body.style.width,
+      bodyOverflow: body.style.overflow,
+    }
+
+    html.style.overflow = 'hidden'
+    body.style.position = 'fixed'
+    body.style.top = `-${scrollY}px`
+    body.style.left = '0'
+    body.style.right = '0'
+    body.style.width = '100%'
+    body.style.overflow = 'hidden'
+    backgroundElements.forEach(({ element }) => {
+      element.inert = true
+    })
+
+    return () => {
+      html.style.overflow = previousStyles.htmlOverflow
+      body.style.position = previousStyles.bodyPosition
+      body.style.top = previousStyles.bodyTop
+      body.style.left = previousStyles.bodyLeft
+      body.style.right = previousStyles.bodyRight
+      body.style.width = previousStyles.bodyWidth
+      body.style.overflow = previousStyles.bodyOverflow
+      backgroundElements.forEach(({ element, wasInert }) => {
+        element.inert = wasInert
+      })
+      window.scrollTo(0, scrollY)
+      toggleRef.current?.focus({ preventScroll: true })
+    }
+  }, [isOpen, isMobileScreen])
 
   useEffect(() => {
     if (!isOpen) {
       setIsKeyboardOpen(false)
       widgetRef.current?.style.removeProperty('--chat-keyboard-inset')
       widgetRef.current?.style.removeProperty('--chat-visual-height')
+      widgetRef.current?.style.removeProperty('--chat-visual-offset-top')
       return undefined
     }
 
@@ -62,6 +132,7 @@ export default function ChatWidget({ hasBackToTop = false }) {
 
       widgetRef.current?.style.setProperty('--chat-keyboard-inset', `${keyboardInset}px`)
       widgetRef.current?.style.setProperty('--chat-visual-height', `${visualViewport.height}px`)
+      widgetRef.current?.style.setProperty('--chat-visual-offset-top', `${visualViewport.offsetTop}px`)
       setIsKeyboardOpen(keyboardOpen)
     }
 
@@ -73,7 +144,30 @@ export default function ChatWidget({ hasBackToTop = false }) {
     }
 
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setIsOpen(false)
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        return
+      }
+
+      if (event.key !== 'Tab' || !window.matchMedia('(max-width: 520px)').matches) return
+
+      const focusableElements = widgetRef.current?.querySelectorAll(
+        '.chat-panel button:not(:disabled), .chat-panel input:not(:disabled)',
+      )
+      if (!focusableElements?.length) return
+
+      const firstElement = focusableElements[0]
+      const lastElement = focusableElements[focusableElements.length - 1]
+      const focusIsInsidePanel = widgetRef.current?.querySelector('.chat-panel')
+        ?.contains(document.activeElement)
+
+      if (event.shiftKey && (document.activeElement === firstElement || !focusIsInsidePanel)) {
+        event.preventDefault()
+        lastElement.focus()
+      } else if (!event.shiftKey && (document.activeElement === lastElement || !focusIsInsidePanel)) {
+        event.preventDefault()
+        firstElement.focus()
+      }
     }
 
     window.addEventListener('keydown', onKeyDown)
@@ -148,10 +242,15 @@ export default function ChatWidget({ hasBackToTop = false }) {
   return (
     <div
       ref={widgetRef}
-      className={`chat-widget${hasBackToTop ? ' has-back-to-top' : ''}${isKeyboardOpen ? ' keyboard-open' : ''}`}
+      className={`chat-widget${hasBackToTop ? ' has-back-to-top' : ''}${isOpen ? ' chat-open' : ''}${isKeyboardOpen ? ' keyboard-open' : ''}`}
     >
       {isOpen && (
-        <section className="chat-panel" role="dialog" aria-labelledby="chat-widget-title">
+        <section
+          className="chat-panel"
+          role="dialog"
+          aria-modal={isMobileScreen ? 'true' : undefined}
+          aria-labelledby="chat-widget-title"
+        >
           <header className="chat-panel-header">
             <div className="chat-brand-mark"><AssistantIcon /></div>
             <div className="chat-brand-copy">
@@ -164,52 +263,55 @@ export default function ChatWidget({ hasBackToTop = false }) {
               onClick={() => setIsOpen(false)}
               aria-label="Fermer l’assistant"
             >
-              ×
+              <CloseIcon />
             </button>
           </header>
 
-          <div className="chat-messages" ref={messageListRef} role="log" aria-live="polite">
-            {messages.map((message, index) => (
-              <div
-                className={`chat-message-row chat-message-row-${message.role}`}
-                key={`${index}-${message.role}`}
-              >
-                {message.role === 'assistant' && (
-                  <span className="chat-message-avatar" aria-hidden="true">
-                    <AssistantIcon size={24} />
-                  </span>
-                )}
-                <div className={`chat-message chat-message-${message.role}${message.isError ? ' is-error' : ''}${index === 0 ? ' is-welcome' : ''}`}>
-                  {message.content}
+          <div className="chat-messages">
+            <div className="chat-message-watermark" aria-hidden="true" />
+            <div className="chat-message-list" ref={messageListRef} role="log" aria-live="polite">
+              {messages.map((message, index) => (
+                <div
+                  className={`chat-message-row chat-message-row-${message.role}`}
+                  key={`${index}-${message.role}`}
+                >
+                  {message.role === 'assistant' && (
+                    <span className="chat-message-avatar" aria-hidden="true">
+                      <AssistantIcon size={24} />
+                    </span>
+                  )}
+                  <div className={`chat-message chat-message-${message.role}${message.isError ? ' is-error' : ''}${index === 0 ? ' is-welcome' : ''}`}>
+                    {message.content}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
 
-            {showSuggestions && (
-              <div className="chat-suggestions" aria-label="Questions suggérées">
-                <p className="chat-suggestions-label">Pour commencer</p>
-                {SUGGESTIONS.map((suggestion) => (
-                  <button
-                    type="button"
-                    key={suggestion}
-                    onClick={() => sendMessage(suggestion)}
-                    disabled={isLoading}
-                  >
-                    {suggestion}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {isLoading && (
-              <div className="chat-message-row chat-message-row-assistant">
-                <span className="chat-message-avatar" aria-hidden="true"><AssistantIcon size={24} /></span>
-                <div className="chat-message chat-message-assistant chat-loading" role="status">
-                  <span /><span /><span />
-                  <span className="chat-loading-label">Réponse en cours…</span>
+              {showSuggestions && (
+                <div className="chat-suggestions" aria-label="Questions suggérées">
+                  <p className="chat-suggestions-label">Pour commencer</p>
+                  {SUGGESTIONS.map((suggestion) => (
+                    <button
+                      type="button"
+                      key={suggestion}
+                      onClick={() => sendMessage(suggestion)}
+                      disabled={isLoading}
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
                 </div>
-              </div>
-            )}
+              )}
+
+              {isLoading && (
+                <div className="chat-message-row chat-message-row-assistant">
+                  <span className="chat-message-avatar" aria-hidden="true"><AssistantIcon size={24} /></span>
+                  <div className="chat-message chat-message-assistant chat-loading" role="status">
+                    <span /><span /><span />
+                    <span className="chat-loading-label">Réponse en cours…</span>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="chat-panel-footer">
@@ -236,6 +338,7 @@ export default function ChatWidget({ hasBackToTop = false }) {
       )}
 
       <button
+        ref={toggleRef}
         className={`chat-toggle${isOpen ? ' is-open' : ''}`}
         type="button"
         onClick={() => setIsOpen((open) => !open)}
