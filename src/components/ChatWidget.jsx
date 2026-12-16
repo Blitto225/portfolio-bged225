@@ -245,6 +245,9 @@ export default function ChatWidget({ hasBackToTop = false }) {
       className={`chat-widget${hasBackToTop ? ' has-back-to-top' : ''}${isOpen ? ' chat-open' : ''}${isKeyboardOpen ? ' keyboard-open' : ''}`}
     >
       {isOpen && (
+        <div className="chat-backdrop" aria-hidden="true" />
+      )}
+      {isOpen && (
         <section
           className="chat-panel"
           role="dialog"
