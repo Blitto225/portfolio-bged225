@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import portrait from '../assets/images/profil-me.webp'
+import portraitFallback from '../assets/images/profil-me.png'
 import { contact } from '../data/portfolio'
 
 const SPRING = { type: 'spring', stiffness: 340, damping: 25 }
@@ -61,7 +62,10 @@ export default function CTA() {
               animate={{ y: [-6, 6, -6] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <img src={portrait} alt="Blitto Enock" className="cta-cutout-img" loading="lazy" />
+              <picture>
+                <source srcSet={portrait} type="image/webp" />
+                <img src={portraitFallback} alt="Blitto Enock" className="cta-cutout-img" />
+              </picture>
             </motion.div>
           </motion.div>
         </div>

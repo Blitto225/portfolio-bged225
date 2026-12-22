@@ -84,6 +84,8 @@ export default function TechIcon({ name }) {
   return (
     <svg
       className={`tech-logo tech-logo-${name}`}
+      width="40"
+      height="40"
       viewBox="0 0 40 40"
       role="img"
       aria-label={`Logo ${name}`}

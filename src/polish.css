@@ -456,9 +456,11 @@ body::before {
   position: absolute;
   left: 50%;
   top: 50%;
+  width: 90vw;
+  max-width: 900px;
   width: min(900px, 90vw);
   height: 460px;
-  translate: -50% -50%;
+  transform: translate(-50%, -50%);
   background: radial-gradient(closest-side, rgba(201, 242, 75, 0.12), transparent);
   pointer-events: none;
   animation: glow-breathe 7s ease-in-out infinite;
@@ -593,6 +595,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-
 }
 
 .hero-white-card {
+  min-height: calc(100vh - 18px);
   min-height: min(820px, calc(100vh - 18px));
   display: flex;
   align-items: center;
@@ -727,10 +730,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-
   position: absolute;
   left: 50%;
   bottom: 100%;
+  width: calc(100% - 48px);
+  max-width: 1140px;
   width: min(1140px, calc(100% - 48px));
   height: 1px;
   transform: translateX(-50%);
   background: linear-gradient(90deg, transparent, rgba(201, 242, 75, 0.42), transparent);
+}
+
+.cta-cutout-wrapper picture,
+.footer-brand-logo picture {
+  display: block;
 }
 
 @media (max-width: 768px) {
@@ -783,5 +793,142 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-
   .code-ln {
     width: 1.4em;
     margin-right: 6px;
+  }
+}
+
+/* Keep the page and its grid children shrinkable on narrow viewports. */
+html,
+body,
+#root,
+main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+}
+
+main {
+  overflow-x: clip;
+}
+
+.hero-content-container,
+.hero-columns-grid > *,
+.stats-card-container > *,
+.services-card-grid > *,
+.project-card > *,
+.why-header > *,
+.why-layout > *,
+.cta-grid-layout > *,
+.footer-columns-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-portrait-stage {
+    width: 100%;
+    max-width: 250px;
+    width: min(250px, 100%);
+  }
+
+  .hero-img-mask {
+    width: 100%;
+    max-width: 250px;
+    width: min(250px, 100%);
+    height: auto;
+    aspect-ratio: 25 / 31;
+  }
+
+  .hero-doodle-container {
+    width: calc(100vw - 48px);
+    max-width: 330px;
+    height: calc(100vw - 48px);
+    max-height: 330px;
+    width: min(330px, calc(100vw - 48px));
+    height: min(330px, calc(100vw - 48px));
+  }
+
+  .hero-floating-capsule {
+    max-width: calc(100vw - 32px);
+    gap: 2px;
+    padding-inline: 4px;
+  }
+
+  .capsule-btn-lime,
+  .capsule-btn-ghost {
+    padding-inline: 10px;
+    font-size: 10px;
+  }
+
+  .stats-card-container {
+    padding-inline: 14px;
+  }
+
+  .stats-col-item {
+    padding-inline: 8px;
+  }
+
+  .project-card {
+    padding: 12px;
+  }
+
+  .project-style-2 .project-info {
+    margin: 8px;
+    padding: 14px;
+  }
+
+  .project-style-2 .project-browser {
+    width: calc(100% - 12px);
+  }
+
+  .cta-grid-layout {
+    padding-inline: 16px;
+  }
+
+  .footer-wrapper {
+    padding-inline: 12px;
+  }
+
+  .footer-lime-card {
+    padding-inline: 18px;
+  }
+}
+
+.project-btn {
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+  transition: transform 0.25s var(--ease-out), background 0.2s, border-color 0.2s;
+}
+
+.project-btn:hover,
+.project-btn:focus-visible {
+  transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 2px));
+}
+
+@supports (translate: 1px 1px) {
+  .project-btn {
+    transform: none;
+  }
+
+  .project-btn:hover,
+  .project-btn:focus-visible {
+    transform: translateY(-2px);
+  }
+}
+
+@supports not (rotate: 1deg) {
+  .why-fan-card-0 {
+    transform: rotate(-4deg);
+  }
+
+  .why-fan-card-2 {
+    transform: rotate(4deg);
   }
 }

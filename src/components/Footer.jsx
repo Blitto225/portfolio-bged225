@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import logo from '../assets/logos/logo-bged-noir.webp'
+import logoFallback from '../assets/logos/logo-bged-noir.png'
 import { projects, contact, profile } from '../data/portfolio'
 
 const NAV = [
@@ -23,7 +24,10 @@ export default function Footer() {
       >
         <div className="footer-top-header">
           <div className="footer-brand-logo">
-            <img src={logo} alt="Logo BGED" className="footer-logo-img" />
+            <picture>
+              <source srcSet={logo} type="image/webp" />
+              <img src={logoFallback} alt="Logo BGED" className="footer-logo-img" />
+            </picture>
           </div>
           <p className="footer-tagline">
             {profile.name} conçoit et développe des applications web adaptées aux besoins de ses clients, du développement des fonctionnalités à leur mise en ligne.

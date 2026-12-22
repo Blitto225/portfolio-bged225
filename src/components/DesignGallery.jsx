@@ -62,7 +62,7 @@ export default function DesignGallery() {
                 onClick={() => setCurrent(i)}
                 aria-label={`Agrandir : ${d.title}`}
               >
-                <img src={d.image} alt={d.alt} loading="lazy" />
+                <img src={d.image} alt={d.alt} />
               </button>
               <figcaption>
                 <span className="design-caption-copy">

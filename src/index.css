@@ -28,13 +28,13 @@ html {
 body {
   background: var(--bg);
   color: var(--white);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: 1.1;
 }
 
@@ -478,6 +478,7 @@ a {
 }
 
 .hero-title {
+  font-size: 34px;
   font-size: clamp(34px, 4.2vw, 56px);
   font-weight: 700;
   color: #0d0f11;
@@ -560,6 +561,12 @@ a {
   position: relative;
   z-index: 2;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.hero-img-mask picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-person-img {
@@ -659,6 +666,7 @@ a {
 
 .stats-col-num {
   font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
   font-size: clamp(26px, 2.7vw, 34px);
   font-weight: 700;
   color: #ffffff;
@@ -688,6 +696,7 @@ a {
 }
 
 .why-title {
+  font-size: 30px;
   font-size: clamp(30px, 3.6vw, 46px);
   font-weight: 700;
   color: #ffffff;
@@ -728,6 +737,8 @@ a {
   container-type: inline-size;
   container-name: why;
   position: relative;
+  height: 0;
+  padding-bottom: 62.5%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -750,8 +761,21 @@ a {
   flex-direction: column;
   width: 100%;
   height: 100%;
-  font-size: clamp(8px, 1.9cqw, 14px);
+  font-size: 12px;
   background: #090b0c;
+}
+
+@supports (aspect-ratio: 16 / 10) {
+  .why-stage {
+    height: auto;
+    padding-bottom: 0;
+  }
+}
+
+@supports (font-size: 1cqw) {
+  .why-screen {
+    font-size: clamp(8px, 1.9cqw, 14px);
+  }
 }
 
 .why-screen-bar,
@@ -1071,7 +1095,16 @@ a {
 .why-fan {
   position: relative;
   width: 70%;
+  height: 0;
+  padding-bottom: 47.5%;
   aspect-ratio: 16 / 7.6;
+}
+
+@supports (aspect-ratio: 16 / 7.6) {
+  .why-fan {
+    height: auto;
+    padding-bottom: 0;
+  }
 }
 
 .why-fan-card {
@@ -1483,6 +1516,13 @@ div.why-step-btn {
   font-size: 14px;
 }
 
+.side-card-arrow-circle svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
 .side-card-arrow-circle.dark-circle {
   background: #0d0f11;
   color: var(--lime);
@@ -1532,6 +1572,7 @@ div.why-step-btn {
 
 .marquee-big-item {
   font-family: 'Space Grotesk', sans-serif;
+  font-size: 44px;
   font-size: clamp(44px, 5.8vw, 76px);
   font-weight: 800;
   color: #ffffff;
