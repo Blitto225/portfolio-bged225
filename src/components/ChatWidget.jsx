@@ -4,14 +4,9 @@ import './ChatWidget.css'
 
 const API_BASE_URL = import.meta.env.VITE_CHAT_API_URL?.replace(/\/$/, '') || '/api'
 const SUGGESTIONS = [
-  'Quels sont tes projets ?',
-  'Quelles technologies utilises-tu ?',
-  'Comment te contacter ?',
+  'Quels sont vos projets ?',
+  'Quelles compétences maîtrisez-vous ?',
 ]
-const WELCOME_MESSAGE = {
-  role: 'assistant',
-  content: 'Bonjour ! Je peux te renseigner sur les projets, les compétences et les contacts de Blitto.',
-}
 
 function AssistantIcon({ size = 42 }) {
   return (
@@ -36,14 +31,14 @@ function CloseIcon() {
   )
 }
 
-export default function ChatWidget({ hasBackToTop = false }) {
+export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false)
   const [isMobileScreen, setIsMobileScreen] = useState(
     () => window.matchMedia('(max-width: 520px)').matches,
   )
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const [messages, setMessages] = useState([WELCOME_MESSAGE])
+  const [messages, setMessages] = useState([])
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false)
   const widgetRef = useRef(null)
   const toggleRef = useRef(null)
@@ -237,12 +232,12 @@ export default function ChatWidget({ hasBackToTop = false }) {
     inputViewportHeightRef.current = window.visualViewport?.height || window.innerHeight
   }
 
-  const showSuggestions = messages.length === 1
+  const showWelcome = messages.length === 0
 
   return (
     <div
       ref={widgetRef}
-      className={`chat-widget${hasBackToTop ? ' has-back-to-top' : ''}${isOpen ? ' chat-open' : ''}${isKeyboardOpen ? ' keyboard-open' : ''}`}
+      className={`chat-widget${isOpen ? ' chat-open' : ''}${isKeyboardOpen ? ' keyboard-open' : ''}`}
     >
       {isOpen && (
         <div className="chat-backdrop" aria-hidden="true" />
@@ -255,24 +250,39 @@ export default function ChatWidget({ hasBackToTop = false }) {
           aria-labelledby="chat-widget-title"
         >
           <header className="chat-panel-header">
-            <div className="chat-brand-mark"><AssistantIcon /></div>
-            <div className="chat-brand-copy">
-              <h2 id="chat-widget-title">Assistant BGED</h2>
-              <p><span /> En ligne · Portfolio BGED</p>
-            </div>
             <button
-              className="chat-close"
+              className="chat-header-back"
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Fermer l’assistant"
             >
               <CloseIcon />
             </button>
+            <div className="chat-brand-pill">
+              <div className="chat-brand-copy">
+                <h2 id="chat-widget-title">Assistant BGED</h2>
+                <p><span /> En ligne</p>
+              </div>
+            </div>
+            <span className="chat-header-bot" aria-hidden="true">
+              <AssistantIcon size={30} />
+            </span>
           </header>
 
           <div className="chat-messages">
-            <div className="chat-message-watermark" aria-hidden="true" />
             <div className="chat-message-list" ref={messageListRef} role="log" aria-live="polite">
+              {showWelcome && (
+                <div className="chat-welcome">
+                  <span className="chat-welcome-icon" aria-hidden="true">
+                    <AssistantIcon size={34} />
+                  </span>
+                  <div>
+                    <p className="chat-welcome-copy">Salut, je suis l’assistant BGED.</p>
+                    <p className="chat-welcome-detail">Je réponds à vos questions sur le portfolio BGED.</p>
+                  </div>
+                </div>
+              )}
+
               {messages.map((message, index) => (
                 <div
                   className={`chat-message-row chat-message-row-${message.role}`}
@@ -283,15 +293,15 @@ export default function ChatWidget({ hasBackToTop = false }) {
                       <AssistantIcon size={24} />
                     </span>
                   )}
-                  <div className={`chat-message chat-message-${message.role}${message.isError ? ' is-error' : ''}${index === 0 ? ' is-welcome' : ''}`}>
+                  <div className={`chat-message chat-message-${message.role}${message.isError ? ' is-error' : ''}`}>
                     {message.content}
                   </div>
                 </div>
               ))}
 
-              {showSuggestions && (
+              {showWelcome && (
                 <div className="chat-suggestions" aria-label="Questions suggérées">
-                  <p className="chat-suggestions-label">Pour commencer</p>
+                  <p className="chat-suggestions-label">Suggestions</p>
                   {SUGGESTIONS.map((suggestion) => (
                     <button
                       type="button"
@@ -299,7 +309,7 @@ export default function ChatWidget({ hasBackToTop = false }) {
                       onClick={() => sendMessage(suggestion)}
                       disabled={isLoading}
                     >
-                      {suggestion}
+                      <span>{suggestion}</span>
                     </button>
                   ))}
                 </div>

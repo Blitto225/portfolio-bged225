@@ -3,34 +3,47 @@
   right: 24px;
   bottom: 24px;
   z-index: 1100;
-  display: flex;
-  min-height: 48px;
-  align-items: center;
-  gap: 8px;
-  padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  background: #101215;
-  color: #fff;
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(201, 242, 75, 0.42);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #242a24, #101215 72%);
+  color: var(--lime);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 0 4px rgba(201, 242, 75, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.11);
   cursor: pointer;
-  font: 600 12px/1 'Inter', sans-serif;
   animation: back-to-top-in 0.22s ease-out;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
 }
 
-.back-to-top:hover {
-  transform: translateY(-2px);
-  border-color: rgba(201, 242, 75, 0.52);
+.back-to-top::before {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(201, 242, 75, 0.18);
+  border-radius: 13px;
+  content: '';
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back-to-top:hover {
+    transform: translateY(-3px) rotate(3deg);
+    border-color: rgba(201, 242, 75, 0.75);
+    background: linear-gradient(145deg, #303a21, #151914 72%);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), 0 0 0 5px rgba(201, 242, 75, 0.13), 0 0 24px rgba(201, 242, 75, 0.12);
+  }
 }
 
 .back-to-top svg {
-  width: 18px;
-  height: 18px;
+  width: 21px;
+  height: 21px;
+  position: relative;
   stroke: var(--lime);
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.8;
+  stroke-width: 1.9;
 }
 
 .back-to-top:focus-visible {
@@ -53,9 +66,8 @@
   .back-to-top {
     right: 14px;
     bottom: 14px;
-    min-height: 46px;
-    padding: 0 13px;
-    font-size: 11.5px;
+    width: 48px;
+    height: 48px;
   }
 }
 

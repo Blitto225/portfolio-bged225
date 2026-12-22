@@ -25,14 +25,18 @@ export default function FloatingControls() {
   return (
     <>
       {import.meta.env.VITE_ENABLE_CHAT === 'true' && (
-        <ChatWidget hasBackToTop={showBackToTop} />
+        <ChatWidget />
       )}
       {showBackToTop && (
-        <button className="back-to-top" type="button" onClick={scrollToTop}>
+        <button
+          className="back-to-top"
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Retour en haut"
+        >
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="m4 12 6-6 6 6M10 6v10" />
+            <path d="m5 9 5-5 5 5M10 4v12" />
           </svg>
-          <span>Retour en haut</span>
         </button>
       )}
     </>

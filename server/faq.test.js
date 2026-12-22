@@ -3,9 +3,10 @@ import test from 'node:test'
 import { getFaqAnswer } from './faq.js'
 
 test('répond aux questions fréquentes en français sans API IA', () => {
-  assert.match(getFaqAnswer('Quels sont tes projets ?'), /Charmigo.*Canaan Shop/)
-  assert.match(getFaqAnswer('Comment te contacter ?'), /WhatsApp.*GitHub/)
-  assert.match(getFaqAnswer('Quels sont tes tarifs ?'), /Aucun tarif n’est publié/)
+  assert.match(getFaqAnswer('Quels sont vos projets ?'), /Charmigo.*Canaan Shop/)
+  assert.match(getFaqAnswer('Comment vous contacter ?'), /WhatsApp.*GitHub/)
+  assert.match(getFaqAnswer('Quels sont vos tarifs ?'), /Aucun tarif n’est publié/)
+  assert.match(getFaqAnswer('Quels sont vos projets ?'), /Vous pouvez/)
 })
 
 test('explique la marque BGED et ses services numériques', () => {
